@@ -212,8 +212,14 @@
   footer b{color:#fff;font-size:1rem;margin-right:8px}
   footer .en{font-family:"Cormorant SC",serif;letter-spacing:.1em}
   footer .sns{display:flex;gap:10px}
-  footer .sns a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:.7rem;color:#fff}
-  footer .sns a:hover{background:rgba(255,255,255,.1)}
+  footer .sns a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:transform .2s,filter .2s}
+  footer .sns a:hover{transform:translateY(-2px);filter:brightness(1.1)}
+  footer .sns svg{width:22px;height:22px}
+  footer .sns .yt{background:#ff0000;color:#fff}
+  footer .sns .yt svg path{fill:#ff0000}
+  footer .sns .yt svg rect{fill:#fff}
+  footer .sns .ig{background:radial-gradient(circle at 30% 110%,#fdd36b 0%,#f77e38 30%,#e1306c 60%,#8a3ab9 100%);color:#fff}
+  footer .sns .nb{background:#03a94d;color:#fff}
 
   /* ===== 모바일 메뉴 ===== */
   .drawer{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.4);opacity:0;visibility:hidden;transition:.3s}
@@ -484,9 +490,15 @@
       <p style="margin-top:10px;font-size:.78rem">© 2026 Anyang Dream Church. All rights reserved.</p>
     </div>
     <div class="sns">
-      <a href="https://www.youtube.com/@%EC%95%88%EC%96%91%EB%93%9C%EB%A6%BC%EA%B5%90%ED%9A%8C_DreamChurch" target="_blank" rel="noopener" aria-label="유튜브">YT</a>
-      <a href="https://www.instagram.com/dreamchurch_anyang/" target="_blank" rel="noopener" aria-label="인스타그램">IG</a>
-      <a href="https://blog.naver.com/dreamchurch_anyang" target="_blank" rel="noopener" aria-label="네이버 블로그">N</a>
+      <a class="yt" href="https://www.youtube.com/@%EC%95%88%EC%96%91%EB%93%9C%EB%A6%BC%EA%B5%90%ED%9A%8C_DreamChurch" target="_blank" rel="noopener" aria-label="유튜브" title="유튜브">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>
+      </a>
+      <a class="ig" href="https://www.instagram.com/dreamchurch_anyang/" target="_blank" rel="noopener" aria-label="인스타그램" title="인스타그램">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="nb" href="https://blog.naver.com/dreamchurch_anyang" target="_blank" rel="noopener" aria-label="네이버 블로그" title="네이버 블로그">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-5.5L12 20l-2.5-3H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="currentColor"/><path d="M8.2 7.5h2.1l3.4 4.6V7.5h2.1v6.5h-2.1l-3.4-4.6v4.6H8.2z" fill="#03a94d"/></svg>
+      </a>
     </div>
   </div>
 </footer>
