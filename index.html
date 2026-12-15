@@ -211,10 +211,10 @@
   .step .course{font-weight:600;font-size:.95rem}
   .step .course small{display:block;font-weight:400;color:#7d877d;font-size:.82rem;margin-top:2px}
   .step .desc{font-size:.86rem;color:#6a756b;margin-top:10px;line-height:1.7}
-  .step.dark{background:var(--forest);border-color:var(--forest);color:#fff}
-  .step.dark .top,.step.dark .ko,.step.dark .course small,.step.dark .desc{color:#c9d6cb}
-  .step.dark .top svg{stroke:#e5ede6}
-  .step.dark hr{border-top-color:rgba(255,255,255,.18)}
+  .step.active{background:var(--forest);border-color:var(--forest);color:#fff}
+  .step.active .top,.step.active .ko,.step.active .course small,.step.active .desc{color:#c9d6cb}
+  .step.active .top svg{stroke:#e5ede6}
+  .step.active hr{border-top-color:rgba(255,255,255,.18)}
   .grow-verse{text-align:center;margin-top:44px}
   .grow-verse q{font-family:"MaruBuri","Apple Myungjo","Nanum Myeongjo",serif;font-style:italic;font-size:1.15rem;color:var(--ink)}
   .grow-verse small{display:block;margin-top:6px;font-size:.82rem;letter-spacing:.12em;color:#6f746c}
@@ -427,6 +427,13 @@
   .cm-link{display:inline-block;margin-top:22px;padding:10px 20px;border:1px solid #1f2f4f;color:#1f2f4f;font-size:.88rem;border-radius:2px}
   .cm-link:hover{background:#1f2f4f;color:#fff}
   @media (max-width:560px){.cm{padding:0;align-items:flex-end}.cm-box{max-height:92vh;border-radius:12px 12px 0 0}.cm-body{padding:22px 20px 30px}.cm-thumbs{grid-template-columns:repeat(4,1fr)}}
+
+  /* GROW 카드: 스크롤에 따라 초록빛이 G→R→O→W로 이동 */
+  .step{transition:background-color .6s ease,border-color .6s ease,color .6s ease,transform .6s ease,box-shadow .6s ease}
+  .step .top,.step .ko,.step .course small,.step .desc,.step hr{transition:color .6s ease,border-color .6s ease}
+  .step .top svg{transition:stroke .6s ease}
+  .step.active{transform:translateY(-4px);box-shadow:0 16px 36px rgba(47,74,58,.22)}
+  @media (prefers-reduced-motion:reduce){.step,.step *{transition:none!important}.step.active{transform:none}}
 </style>
 </head>
 <body>
@@ -636,8 +643,8 @@
         <p>은혜를 만나고, 믿음에 뿌리내리며,<br>말씀으로 살아가고, 사랑으로 섬깁니다.</p>
       </div>
       <p class="grow-intro">드림교회의 양육 과정 GROW는 복음과의 첫 만남부터 성숙한 제자의 삶까지,<br>예수 그리스도를 닮아가는 네 단계의 신앙 여정입니다.</p>
-      <div class="steps">
-        <div class="step">
+      <div class="steps" id="growSteps">
+        <div class="step active">
           <div class="top"><span>STEP 01</span><svg viewBox="0 0 24 24"><path d="M12 4v7M8.5 7.5 12 4l3.5 3.5M5 15a7 7 0 0 1 14 0M3 18h18M7 21h10"/></svg></div>
           <div class="letter">G</div><div class="en">GRACE</div><div class="ko">은혜를 만나다</div>
           <hr><div class="course">풍성한 삶으로의 초대<small>새신자반</small></div>
@@ -655,7 +662,7 @@
           <hr><div class="course">풍성한 삶의 기초<small>성장반</small></div>
           <p class="desc">복음의 진리를 깊이 배우고 삶의 모든 영역에서 예수님의 제자로 성장하는 과정입니다.</p>
         </div>
-        <div class="step dark">
+        <div class="step">
           <div class="top"><span>STEP 04</span><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.5-7.5-10A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7.5 3c0 5.5-7.5 10-7.5 10z"/><path d="M8.5 12.5h2l1.5-2 1.5 3 1-1h1.5"/></svg></div>
           <div class="letter">W</div><div class="en">WITNESS</div><div class="ko">사랑으로 섬기다</div>
           <hr><div class="course">풍성한 삶으로의 섬김<small>사역자반</small></div>
@@ -858,6 +865,25 @@
     $('cmClose').onclick = close;
     cm.addEventListener('click', e => { if (e.target === cm) close(); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && cm.classList.contains('on')) close(); });
+  })();
+
+  // ===== GROW: 스크롤 위치에 따라 활성 카드 이동 =====
+  (() => {
+    const wrap = document.getElementById('growSteps'); if (!wrap) return;
+    const steps = [...wrap.querySelectorAll('.step')];
+    let cur = 0, ticking = false;
+    function update() {
+      ticking = false;
+      const r = wrap.getBoundingClientRect(), vh = innerHeight;
+      const start = vh * 0.8, end = vh * 0.3;            // 카드 영역 위쪽이 화면 80% 지점에 오면 시작, 아래쪽이 30% 지점에 오면 끝
+      const total = r.height + (start - end);
+      const p = Math.min(1, Math.max(0, (start - r.top) / total));
+      const idx = Math.min(steps.length - 1, Math.floor(p * steps.length));
+      if (idx !== cur) { steps[cur].classList.remove('active'); steps[idx].classList.add('active'); cur = idx; }
+    }
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
   })();
 </script>
 </body>
