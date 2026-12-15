@@ -399,6 +399,34 @@
   footer{background:#1c2230}
   .hero-photo{background:#e9e3d6;border-radius:4px}
   .hero-photo .placeholder{justify-content:center;padding:0;color:#a59d8b;font-size:.85rem}
+
+  /* ===== 공동체 활동 보기 창 ===== */
+  [data-c]{cursor:pointer;transition:border-color .2s,transform .2s}
+  [data-c]:hover{border-color:#c9bfa8;transform:translateY(-2px)}
+  [data-c]:focus-visible{outline:2px solid #1f2f4f;outline-offset:3px}
+  .c-more{display:inline-block;margin-top:14px;font-size:.85rem;color:#8a6d3b;font-weight:600}
+  .cm{position:fixed;inset:0;z-index:300;background:rgba(28,24,16,.55);display:none;align-items:center;justify-content:center;padding:24px}
+  .cm.on{display:flex}
+  .cm-box{background:#fdfcf8;width:min(880px,100%);max-height:88vh;overflow:auto;border-radius:8px;position:relative}
+  .cm-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.9);font-size:1.4rem;cursor:pointer;color:#333;z-index:2}
+  .cm-main{aspect-ratio:16/9;background:#ebe6db;display:grid;place-items:center;color:#a59d8b;font-size:.9rem}
+  .cm-main img{width:100%;height:100%;object-fit:cover}
+  .cm-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px}
+  .cm-thumbs button{aspect-ratio:4/3;border:0;background:#ebe6db;cursor:pointer;padding:0;overflow:hidden;color:#b3aa96;font-size:.72rem}
+  .cm-thumbs img{width:100%;height:100%;object-fit:cover}
+  .cm-body{padding:26px 32px 34px}
+  .cm-body h3{font-family:"MaruBuri",serif;font-weight:700;font-size:1.6rem;letter-spacing:-.03em;color:#1f2f4f}
+  .cm-body h3 em{font-family:Pretendard,sans-serif;font-style:normal;font-weight:400;font-size:.95rem;color:#8a8880;margin-left:8px}
+  .cm-body .intro{margin-top:12px;color:#4a4d55;line-height:1.85}
+  .cm-info{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;padding-top:18px;border-top:1px solid var(--line)}
+  .cm-info dt{font-size:.8rem;color:#8a8880}
+  .cm-info dd{font-size:.95rem;color:#2a2c30;margin-top:2px}
+  .cm-act{margin-top:22px}
+  .cm-act h4{font-size:.95rem;color:#1f2f4f;margin-bottom:8px}
+  .cm-act li{list-style:none;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.92rem;color:#4a4d55}
+  .cm-link{display:inline-block;margin-top:22px;padding:10px 20px;border:1px solid #1f2f4f;color:#1f2f4f;font-size:.88rem;border-radius:2px}
+  .cm-link:hover{background:#1f2f4f;color:#fff}
+  @media (max-width:560px){.cm{padding:0;align-items:flex-end}.cm-box{max-height:92vh;border-radius:12px 12px 0 0}.cm-body{padding:22px 20px 30px}.cm-thumbs{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -563,35 +591,36 @@
       <div class="group reveal" id="next-gen">
         <div class="group-head"><span class="no">01</span><h3>다음 세대</h3></div>
         <div class="cards two">
-          <div class="c-card"><div class="c-photo">활동 사진 자리</div><div class="c-body"><h4>꿈트리<em>교회학교</em></h4><p>영유아부 · 유초등부<br>주일 오전 11:00</p></div></div>
-          <div class="c-card"><div class="c-photo">활동 사진 자리</div><div class="c-body"><h4>틴드림<em>중고등부</em></h4><p>주일 오전 11:00</p></div></div>
+          <div class="c-card" data-c="kumtree" role="button" tabindex="0" aria-label="꿈트리 활동 보기"><div class="c-photo">활동 사진 자리</div><div class="c-body"><h4>꿈트리<em>교회학교</em></h4><p>영유아부 · 유초등부<br>주일 오전 11:00</p><span class="c-more">활동 보기 →</span></div></div>
+          <div class="c-card" data-c="teen" role="button" tabindex="0" aria-label="틴드림 활동 보기"><div class="c-photo">활동 사진 자리</div><div class="c-body"><h4>틴드림<em>중고등부</em></h4><p>주일 오전 11:00</p><span class="c-more">활동 보기 →</span></div></div>
         </div>
       </div>
 
       <div class="group reveal" id="adults">
         <div class="group-head"><span class="no">02</span><h3>장년 공동체</h3></div>
         <div class="cards">
-          <div class="c-card"><div class="c-photo">활동 사진 자리</div><div class="c-body"><h4>다드림<em>남성 공동체</em></h4><p>믿음의 동역자들과 삶을 나누며, 가정과 일터에서 그리스도인으로 함께 성장하는 남성 공동체입니다.</p></div></div>
-          <div class="c-card"><div class="c-photo">활동 사진 자리</div><div class="c-body"><h4>맘드림<em>여성 공동체</em></h4><p>따뜻한 교제와 기도로 서로를 돌보며, 하나님의 사랑을 가정과 이웃에게 전하는 여성 공동체입니다.</p></div></div>
-          <div class="c-card"><div class="c-photo">활동 사진 자리</div><div class="c-body"><h4>엎드림<em>브릿지세대 공동체</em></h4><p>청년과 장년을 잇는 세대로서 가정과 일터, 신앙의 여정을 함께하며 믿음의 가정을 세워가는 공동체입니다.</p></div></div>
+          <div class="c-card" data-c="dadream" role="button" tabindex="0" aria-label="다드림 활동 보기"><div class="c-photo">활동 사진 자리</div><div class="c-body"><h4>다드림<em>남성 공동체</em></h4><p>믿음의 동역자들과 삶을 나누며, 가정과 일터에서 그리스도인으로 함께 성장하는 남성 공동체입니다.</p><span class="c-more">활동 보기 →</span></div></div>
+          <div class="c-card" data-c="momdream" role="button" tabindex="0" aria-label="맘드림 활동 보기"><div class="c-photo">활동 사진 자리</div><div class="c-body"><h4>맘드림<em>여성 공동체</em></h4><p>따뜻한 교제와 기도로 서로를 돌보며, 하나님의 사랑을 가정과 이웃에게 전하는 여성 공동체입니다.</p><span class="c-more">활동 보기 →</span></div></div>
+          <div class="c-card" data-c="updream" role="button" tabindex="0" aria-label="엎드림 활동 보기"><div class="c-photo">활동 사진 자리</div><div class="c-body"><h4>엎드림<em>브릿지세대 공동체</em></h4><p>청년과 장년을 잇는 세대로서 가정과 일터, 신앙의 여정을 함께하며 믿음의 가정을 세워가는 공동체입니다.</p><span class="c-more">활동 보기 →</span></div></div>
         </div>
       </div>
 
       <div class="group reveal" id="young">
         <div class="group-head"><span class="no">03</span><h3>청년 공동체</h3></div>
         <div class="cards two">
-          <div class="c-card"><div class="c-photo">활동 사진 자리</div><div class="c-body"><h4>두드림<em>대학부</em></h4><p>복음 안에서 자신의 정체성을 발견하고, 새로운 도전 속에서 하나님의 꿈을 함께 찾아가는 대학생 공동체입니다.</p></div></div>
-          <div class="c-card"><div class="c-photo">활동 사진 자리</div><div class="c-body"><h4>온드림<em>청년부</em></h4><p>삶과 신앙에 대한 진솔한 고민을 나누며, 온 마음으로 하나님을 사랑하고 세상을 섬기는 청년 공동체입니다.</p></div></div>
+          <div class="c-card" data-c="dodream" role="button" tabindex="0" aria-label="두드림 활동 보기"><div class="c-photo">활동 사진 자리</div><div class="c-body"><h4>두드림<em>대학부</em></h4><p>복음 안에서 자신의 정체성을 발견하고, 새로운 도전 속에서 하나님의 꿈을 함께 찾아가는 대학생 공동체입니다.</p><span class="c-more">활동 보기 →</span></div></div>
+          <div class="c-card" data-c="ondream" role="button" tabindex="0" aria-label="온드림 활동 보기"><div class="c-photo">활동 사진 자리</div><div class="c-body"><h4>온드림<em>청년부</em></h4><p>삶과 신앙에 대한 진솔한 고민을 나누며, 온 마음으로 하나님을 사랑하고 세상을 섬기는 청년 공동체입니다.</p><span class="c-more">활동 보기 →</span></div></div>
         </div>
       </div>
 
       <div class="group reveal" id="smallgroup">
         <div class="group-head"><span class="no">04</span><h3>소그룹</h3></div>
-        <div class="smallgroup">
+        <div class="smallgroup" data-c="smallgroup" role="button" tabindex="0" aria-label="소그룹 활동 보기">
           <div class="c-photo">소그룹 모임 사진 자리</div>
           <div class="c-body">
             <h4>함께 나누고, 함께 자라갑니다.</h4>
             <p>말씀과 일상이 만나는 따뜻한 신앙 공동체입니다. 삶의 이야기를 나누고 서로를 위해 기도하며, 혼자가 아닌 함께 걷는 믿음의 기쁨을 경험합니다.</p>
+            <span class="c-more">활동 보기 →</span>
           </div>
         </div>
       </div>
@@ -691,6 +720,23 @@
   </section>
 </main>
 
+
+<!-- 공동체 활동 보기 창 -->
+<div class="cm" id="cm" aria-hidden="true">
+  <div class="cm-box" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+    <button class="cm-close" id="cmClose" aria-label="닫기">×</button>
+    <div class="cm-main" id="cmMain">활동 사진 자리</div>
+    <div class="cm-thumbs" id="cmThumbs"></div>
+    <div class="cm-body">
+      <h3 id="cmTitle"></h3>
+      <p class="intro" id="cmIntro"></p>
+      <dl class="cm-info" id="cmInfo"></dl>
+      <div class="cm-act" id="cmAct"></div>
+      <a class="cm-link" id="cmLink" href="https://blog.naver.com/dreamchurch_anyang" target="_blank" rel="noopener">교회 블로그에서 더 보기 →</a>
+    </div>
+  </div>
+</div>
+
 <!-- ===== 전체 메뉴 ===== -->
 <div class="sitemap">
   <div class="wrap">
@@ -770,6 +816,49 @@
     const t = new Image();
     t.onerror = () => document.querySelectorAll('.needs-photos').forEach(el => el.style.display = 'none');
     t.src = 'images/union-09.jpg';
+  })();
+
+  // ===== 공동체 활동 보기 =====
+  // 사진은 images/community/ 폴더에 올리고 photos 목록에 파일 이름을 적으면 됩니다.
+  // 비어 있는 칸([ ])은 내용이 정해지면 채웁니다.
+  const COMMUNITY = {
+    kumtree:  { name:'꿈트리', sub:'교회학교', intro:'영유아부와 유초등부 어린이들이 말씀 안에서 꿈을 키워 가는 교회학교입니다.', info:[['모임','주일 오전 11:00'],['대상','영유아 · 유초등학생'],['담당','이지연 전도사(영유아부) · 최강건 전도사(초등부)']], acts:[], photos:[] },
+    teen:     { name:'틴드림', sub:'중고등부', intro:'중고등학생들이 예배와 말씀, 함께하는 활동 속에서 믿음의 정체성을 세워 가는 공동체입니다.', info:[['모임','주일 오전 11:00'],['대상','중 · 고등학생'],['담당','김대현 전도사']], acts:[], photos:[] },
+    dadream:  { name:'다드림', sub:'남성 공동체', intro:'믿음의 동역자들과 삶을 나누며, 가정과 일터에서 그리스도인으로 함께 성장하는 남성 공동체입니다.', info:[], acts:[], photos:[] },
+    momdream: { name:'맘드림', sub:'여성 공동체', intro:'따뜻한 교제와 기도로 서로를 돌보며, 하나님의 사랑을 가정과 이웃에게 전하는 여성 공동체입니다.', info:[], acts:[], photos:[] },
+    updream:  { name:'엎드림', sub:'브릿지세대 공동체', intro:'청년과 장년을 잇는 세대로서 가정과 일터, 신앙의 여정을 함께하며 믿음의 가정을 세워가는 공동체입니다.', info:[], acts:[], photos:[] },
+    dodream:  { name:'두드림', sub:'대학부', intro:'복음 안에서 자신의 정체성을 발견하고, 새로운 도전 속에서 하나님의 꿈을 함께 찾아가는 대학생 공동체입니다.', info:[], acts:[], photos:[] },
+    ondream:  { name:'온드림', sub:'청년부', intro:'삶과 신앙에 대한 진솔한 고민을 나누며, 온 마음으로 하나님을 사랑하고 세상을 섬기는 청년 공동체입니다.', info:[['모임','주일 오후 2:00']], acts:[], photos:[] },
+    smallgroup:{ name:'소그룹', sub:'함께 나누고, 함께 자라갑니다', intro:'말씀과 일상이 만나는 따뜻한 신앙 공동체입니다. 삶의 이야기를 나누고 서로를 위해 기도하며, 혼자가 아닌 함께 걷는 믿음의 기쁨을 경험합니다.', info:[], acts:[], photos:[] },
+  };
+  (() => {
+    const cm = document.getElementById('cm'), $ = id => document.getElementById(id);
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    let last = null;
+    const show = src => { $('cmMain').innerHTML = src ? `<img src="images/community/${esc(src)}" alt="">` : '활동 사진 자리'; };
+    function open(id, from) {
+      const d = COMMUNITY[id]; if (!d) return; last = from;
+      $('cmTitle').innerHTML = `${esc(d.name)}<em>${esc(d.sub)}</em>`;
+      $('cmIntro').textContent = d.intro;
+      $('cmInfo').innerHTML = d.info.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+      $('cmInfo').style.display = d.info.length ? '' : 'none';
+      $('cmAct').innerHTML = d.acts.length ? '<h4>이런 활동을 해요</h4><ul>' + d.acts.map(a => `<li>${esc(a)}</li>`).join('') + '</ul>' : '';
+      show(d.photos[0]);
+      const slots = d.photos.length ? d.photos : ['','','',''];
+      $('cmThumbs').innerHTML = slots.slice(0,8).map(p => `<button type="button" data-p="${esc(p)}">${p ? `<img src="images/community/${esc(p)}" alt="">` : '사진'}</button>`).join('');
+      if (d.link) $('cmLink').href = d.link;
+      cm.classList.add('on'); cm.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
+      $('cmClose').focus();
+    }
+    function close() { cm.classList.remove('on'); cm.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; if (last) last.focus(); }
+    document.querySelectorAll('[data-c]').forEach(el => {
+      el.addEventListener('click', () => open(el.dataset.c, el));
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el.dataset.c, el); } });
+    });
+    $('cmThumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.p) show(b.dataset.p); });
+    $('cmClose').onclick = close;
+    cm.addEventListener('click', e => { if (e.target === cm) close(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && cm.classList.contains('on')) close(); });
   })();
 </script>
 </body>
