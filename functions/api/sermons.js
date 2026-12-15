@@ -2,10 +2,19 @@
 // 주소: /api/sermons   (Cloudflare Pages Functions)
 //
 // 규칙: 주일 당일에 올라온 설교는 그날 오후 6시(한국 시간)부터 홈페이지에 나타납니다.
+// 유튜브가 잠시 응답하지 않으면, 마지막으로 성공한 목록(최대 7일)을 대신 보여 줍니다.
 
 const CHANNEL_ID = "UC4wg4SBDaDVoDocCQcafSFA";
-const FEED = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
+const FEEDS = [
+  `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`,
+  `https://www.youtube.com/feeds/videos.xml?playlist_id=UU${CHANNEL_ID.slice(2)}`,
+];
 const SHOW_HOUR_KST = 18;
+const HEADERS = {
+  "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+  "Accept": "application/atom+xml,application/xml;q=0.9,*/*;q=0.8",
+  "Accept-Language": "ko-KR,ko;q=0.9",
+};
 
 function kst(date) {
   return new Date(date.getTime() + 9 * 60 * 60 * 1000); // UTC 기준 필드로 한국 시간을 읽기 위함
@@ -41,17 +50,50 @@ export function pickSermons(xml, now = new Date()) {
   return items.slice(0, 2);
 }
 
-export async function onRequest() {
+async function fetchFeed() {
+  let lastErr = "no feed";
+  for (const url of FEEDS) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await fetch(url, { headers: HEADERS });
+        if (res.ok) {
+          const xml = await res.text();
+          if (xml.includes("<entry>")) return xml;
+          lastErr = "empty feed";
+        } else {
+          lastErr = "feed " + res.status;
+        }
+      } catch (e) {
+        lastErr = String(e);
+      }
+    }
+  }
+  throw new Error(lastErr);
+}
+
+function json(body, status = 200, maxAge = 300) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${maxAge}` },
+  });
+}
+
+export async function onRequest(context) {
+  const cache = caches.default;
+  const backupKey = new Request(new URL("/api/sermons-backup", context.request.url).toString());
   try {
-    const res = await fetch(FEED, { cf: { cacheTtl: 600, cacheEverything: true } });
-    if (!res.ok) throw new Error("feed " + res.status);
-    const sermons = pickSermons(await res.text());
-    return new Response(JSON.stringify({ sermons }), {
-      headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300" },
-    });
+    const xml = await fetchFeed();
+    const sermons = pickSermons(xml);
+    const res = json({ sermons });
+    // 성공한 결과를 7일간 보관해 두었다가 유튜브가 막힐 때 사용
+    context.waitUntil(cache.put(backupKey, json({ xml }, 200, 7 * 24 * 3600)));
+    return res;
   } catch (err) {
-    return new Response(JSON.stringify({ sermons: [], error: String(err) }), {
-      status: 502, headers: { "content-type": "application/json; charset=utf-8" },
-    });
+    const saved = await cache.match(backupKey);
+    if (saved) {
+      const { xml } = await saved.json();
+      return json({ sermons: pickSermons(xml), stale: true }, 200, 60);
+    }
+    return json({ sermons: [], error: String(err) }, 502, 0);
   }
 }
