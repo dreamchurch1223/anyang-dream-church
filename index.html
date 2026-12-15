@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>안양드림교회</title>
+<meta name="description" content="안양드림교회 · 경기도 안양시 만안구 안양로 343 에버그린빌딩 401호 · 031-449-0691">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#22407a; --navy-d:#172c55; --ink:#2b2f38; --muted:#7a7f8a;
+    --line:#e7e5df; --ivory:#fcfbf7; --accent:#3aa3a0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.7;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+  /* 교체할 문구 표시 — 내용을 모두 채운 뒤 이 줄을 지우면 노란 표시가 사라집니다 */
+  .ph{background:#fff3c4;border-bottom:1px dashed #c49a4a;padding:0 3px;border-radius:2px}
+
+  /* 실크 배경 (사진 없이 CSS로 만든 흰 천 느낌) */
+  .silk{
+    background:
+      radial-gradient(120% 80% at 85% 10%, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 55%),
+      radial-gradient(90% 70% at 10% 90%, rgba(236,234,228,.9) 0%, rgba(236,234,228,0) 60%),
+      linear-gradient(115deg, #f7f6f2 0%, #ffffff 28%, #ecebe6 42%, #ffffff 58%, #f1f0eb 74%, #ffffff 100%);
+  }
+
+  /* ===== Header ===== */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);transition:box-shadow .3s}
+  header.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.06)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-text{display:flex;flex-direction:column;line-height:1.15}
+  .logo-text small{font-size:.62rem;letter-spacing:.18em;color:var(--muted)}
+  .logo-text b{font-size:1.35rem;color:var(--navy);letter-spacing:-.02em}
+  .logo-mark{width:30px;height:38px;border-radius:4px;background:linear-gradient(160deg,var(--accent),var(--navy));position:relative}
+  .logo-mark::before,.logo-mark::after{content:"";position:absolute;background:#fff;border-radius:1px}
+  .logo-mark::before{width:3px;height:22px;left:13.5px;top:8px}
+  .logo-mark::after{width:14px;height:3px;left:8px;top:14px}
+
+  .gnb{display:flex;gap:6px}
+  .gnb>li{list-style:none;position:relative}
+  .gnb>li>a{display:block;padding:26px 18px;font-size:.95rem;color:#444;transition:color .2s}
+  .gnb>li:hover>a{color:var(--navy)}
+  .sub{position:absolute;top:100%;left:50%;transform:translate(-50%,8px);min-width:160px;background:#fff;border-top:2px solid var(--navy);box-shadow:0 12px 30px rgba(0,0,0,.08);padding:10px 0;opacity:0;visibility:hidden;transition:.25s}
+  .gnb>li:hover .sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  .sub a{display:block;padding:8px 22px;font-size:.88rem;color:#555;white-space:nowrap;text-align:center}
+  .sub a:hover{color:var(--navy);background:#f6f7fa}
+  .menu-btn{display:none;background:none;border:0;font-size:.85rem;letter-spacing:.15em;color:var(--navy);font-weight:600;cursor:pointer}
+
+  /* ===== Hero ===== */
+  .hero{min-height:100vh;display:flex;align-items:flex-end;padding-top:76px;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:end;gap:20px;width:100%}
+  .hero-text{padding-bottom:18vh}
+  .hero h1{font-family:"Noto Serif KR",serif;font-weight:600;color:var(--navy);font-size:clamp(2.2rem,4.6vw,3.6rem);letter-spacing:-.03em;line-height:1.25;opacity:0;animation:up 1s .2s forwards}
+  .hero .bar{width:64px;height:1px;background:var(--navy);margin:34px 0 26px;opacity:0;animation:up 1s .5s forwards}
+  .hero .en{font-family:"Cormorant SC",serif;font-size:clamp(1.4rem,2.6vw,2.1rem);color:#333;letter-spacing:.06em;opacity:0;animation:up 1s .7s forwards}
+  .hero .note{margin-top:52px;font-size:.85rem;color:var(--muted);opacity:0;animation:up 1s .9s forwards}
+  .hero .note::before{content:"■ ";font-size:.6rem;color:var(--navy)}
+  .hero-photo{align-self:end;justify-self:center;width:min(440px,100%);aspect-ratio:4/5;position:relative;opacity:0;animation:fade 1.4s .4s forwards}
+  .hero-photo .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#9a9ea8;font-size:.85rem;text-align:center;padding-bottom:28px}
+  .hero-photo svg{width:78%;height:auto;opacity:.18}
+  .hero-photo img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+  @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes fade{to{opacity:1}}
+
+  /* ===== Section common ===== */
+  .sec{padding:130px 0}
+  .sec-title{text-align:center;margin-bottom:64px}
+  .sec-title h2{font-family:"Noto Serif KR",serif;font-weight:400;font-size:clamp(1.6rem,2.8vw,2.1rem);color:var(--navy);letter-spacing:-.02em}
+  .sec-title p{color:var(--muted);margin-top:10px;font-size:.95rem}
+  .sec-title .en{display:block;font-family:"Cormorant SC",serif;font-size:.95rem;letter-spacing:.25em;color:#a5a9b2;margin-bottom:6px}
+  .ivory{background:var(--ivory)}
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
+  .reveal.on{opacity:1;transform:none}
+
+  /* ===== 금주 설교 ===== */
+  .sermon-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:56px}
+  .s-card{display:block}
+  .s-thumb{aspect-ratio:16/9;position:relative;overflow:hidden;background:linear-gradient(120deg,#2a3f6a 0%,#3c5a8f 55%,#6f86b3 100%);color:#fff;padding:28px 32px;display:flex;flex-direction:column;justify-content:space-between}
+  .s-thumb::after{content:"";position:absolute;right:-8%;bottom:-20%;width:55%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.06)}
+  .s-thumb .top{font-size:.8rem;opacity:.85;display:flex;justify-content:space-between}
+  .s-thumb h3{font-family:"Noto Serif KR",serif;font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.3;font-weight:600}
+  .s-thumb .ref{font-size:1.05rem;font-weight:600;margin-top:4px}
+  .s-thumb .by{font-size:.85rem;opacity:.85}
+  .s-card:hover .s-thumb{filter:brightness(1.08)}
+  .s-thumb.has-img{background:linear-gradient(100deg,rgba(15,25,45,.78) 0%,rgba(15,25,45,.45) 50%,rgba(15,25,45,.1) 100%),var(--img) center/cover}
+  .s-card.prev .s-thumb.has-img{background:linear-gradient(100deg,rgba(30,32,40,.78) 0%,rgba(30,32,40,.45) 50%,rgba(30,32,40,.1) 100%),var(--img) center/cover}
+  .s-meta{display:flex;justify-content:space-between;margin-top:16px;font-size:.9rem;color:var(--muted)}
+  .s-meta b{color:var(--ink);font-weight:600}
+  .more{display:block;width:max-content;margin:56px auto 0;padding:12px 34px;border:1px solid var(--navy);color:var(--navy);font-size:.9rem;transition:.2s}
+  .more:hover{background:var(--navy);color:#fff}
+
+
+  .yt-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#1d2433}
+  .yt-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .s-card:hover .yt-thumb img{transform:scale(1.03)}
+  .yt-thumb .play{position:absolute;left:50%;top:50%;width:64px;height:44px;margin:-22px 0 0 -32px;border-radius:12px;background:rgba(0,0,0,.6);transition:background .2s}
+  .yt-thumb .play::after{content:"";position:absolute;left:26px;top:13px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+  .s-card:hover .play{background:#e62117}
+  .s-info{padding-top:18px}
+  .s-label{font-size:.82rem;color:var(--navy);font-weight:600}
+  .s-info h3{font-family:"Noto Serif KR",serif;font-size:1.3rem;font-weight:600;margin:4px 0 2px;line-height:1.45}
+  .s-info p{font-size:.9rem;color:var(--muted)}
+
+  /* ===== 예배 안내 ===== */
+  .worship{display:grid;grid-template-columns:repeat(3,1fr);max-width:960px;margin:0 auto;border-top:1px solid var(--navy)}
+  .w-item{padding:44px 20px;text-align:center;border-bottom:1px solid var(--line)}
+  .w-item{border-right:1px solid var(--line)}
+  .w-item:nth-child(3n){border-right:0}
+  .w-item h4{font-weight:500;color:#555;font-size:1rem}
+  .w-item .t{font-family:"Noto Serif KR",serif;font-size:2.2rem;color:var(--navy);margin:8px 0 2px;letter-spacing:-.02em}
+  .w-item p{font-size:.88rem;color:var(--muted)}
+  .w-dept{max-width:960px;margin:36px auto 0;display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:center;font-size:.95rem}
+  .w-dept h5{font-size:.9rem;font-weight:600;color:var(--navy)}
+  .w-dept ul{list-style:none;display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+  .w-dept li span{color:var(--muted);margin-right:8px}
+  .w-dept li b{font-weight:600;color:var(--ink)}
+
+  /* ===== 교회 소개 ===== */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .about-img{aspect-ratio:1/1;background:#eceae4;display:grid;place-items:center;color:#9a9ea8;font-size:.9rem}
+  .about h3{font-family:"Noto Serif KR",serif;font-weight:600;font-size:1.6rem;color:var(--navy);line-height:1.5;margin-bottom:24px}
+  .about p{color:#555;margin-bottom:14px}
+  .about .sign{margin-top:28px;font-size:.95rem;color:var(--muted)}
+  .about .sign b{font-family:"Noto Serif KR",serif;font-size:1.2rem;color:var(--ink);margin-left:8px}
+
+  .staff{margin-top:80px;padding-top:40px;border-top:1px solid var(--line)}
+  .staff h4{font-family:"Noto Serif KR",serif;font-weight:600;color:var(--navy);font-size:1.2rem;margin-bottom:22px}
+  .staff-body{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
+  .staff-photo{aspect-ratio:3/2;background:#eceae4;overflow:hidden}
+  .staff-photo img{width:100%;height:100%;object-fit:cover}
+  .staff-photo .ph-box{width:100%;height:100%;display:grid;place-items:center;text-align:center;color:#9a9ea8;font-size:.9rem}
+  .staff dl{display:grid;grid-template-columns:1fr;gap:18px}
+  .staff dl>div{padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .staff dt{font-size:.82rem;color:var(--muted)}
+  .staff dd{font-size:1.05rem;color:var(--ink);font-weight:500}
+  @media (max-width:960px){.staff-body{grid-template-columns:1fr;gap:28px}.staff dl{grid-template-columns:1fr 1fr}}
+
+  /* ===== 부서 / 추천 시리즈 타일 ===== */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  .tile{aspect-ratio:1/1.1;position:relative;overflow:hidden;color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:flex-end}
+  .tile::before{content:"";position:absolute;inset:0;transition:transform .6s}
+  .tile:hover::before{transform:scale(1.06)}
+  .tile>*{position:relative}
+  .tile:nth-child(1)::before{background:linear-gradient(160deg,#9bb7d4,#5c7fa8)}
+  .tile:nth-child(2)::before{background:linear-gradient(160deg,#5fb5b0,#2c7b84)}
+  .tile:nth-child(3)::before{background:linear-gradient(160deg,#3f5e96,#1f3466)}
+  .tile:nth-child(4)::before{background:linear-gradient(160deg,#a99f8c,#6d6455)}
+  .tile small{font-family:"Cormorant SC",serif;letter-spacing:.2em;font-size:.85rem;opacity:.9}
+  .tile h4{font-size:1.3rem;margin:4px 0 8px;font-weight:600}
+  .tile p{font-size:.85rem;opacity:.9;line-height:1.6}
+  .tile .ph{background:rgba(255,255,255,.2);border-bottom-color:#fff}
+
+  /* ===== 공지사항 게시판 ===== */
+  .board{width:100%;border-collapse:collapse;border-top:2px solid var(--navy);font-size:.94rem}
+  .board th{font-weight:500;color:#555;padding:16px 10px;border-bottom:1px solid #cfd3dc;background:#fafafa}
+  .board td{padding:18px 10px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted)}
+  .board td.title{text-align:left;color:var(--ink)}
+  .board tr:hover td.title{color:var(--navy)}
+  .badge{display:inline-block;font-size:.72rem;background:var(--navy);color:#fff;padding:1px 8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+  .pager{display:flex;justify-content:center;gap:6px;margin-top:36px}
+  .pager a{width:34px;height:34px;display:grid;place-items:center;font-size:.88rem;color:var(--muted);border:1px solid transparent}
+  .pager a.on{border-color:var(--navy);color:var(--navy)}
+
+
+  /* 소식 썸네일 카드 */
+  .feature{display:grid;grid-template-columns:1.5fr 1fr;gap:0;margin-bottom:56px;border:1px solid var(--line);background:#fff}
+  .feature .ph-main{position:relative;aspect-ratio:16/10;overflow:hidden}
+  .feature .ph-main img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .feature:hover .ph-main img{transform:scale(1.03)}
+  .feature .txt{padding:40px 36px;display:flex;flex-direction:column}
+  .feature .cat{font-size:.82rem;color:var(--navy);font-weight:600}
+  .feature h3{font-family:"Noto Serif KR",serif;font-size:1.6rem;color:var(--ink);margin:8px 0 6px;line-height:1.4}
+  .feature .d{font-size:.88rem;color:var(--muted)}
+  .feature .minis{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto;padding-top:24px}
+  .feature .minis img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .feature .go{margin-top:18px;font-size:.9rem;color:var(--navy)}
+  @media (max-width:960px){.feature{grid-template-columns:1fr}.feature .txt{padding:28px 24px}}
+
+  /* ===== 오시는 길 ===== */
+  .loc{display:grid;grid-template-columns:1.3fr 1fr;border:1px solid var(--line);background:#fff}
+  .map{min-height:380px;background:
+      linear-gradient(#e9ecef 1px,transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg,#e9ecef 1px,transparent 1px) 0 0/40px 40px,#f4f5f6;
+      display:grid;place-items:center;text-align:center;color:#666}
+  .pin{width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--navy);margin:0 auto 18px;display:grid;place-items:center}
+  .pin i{width:14px;height:14px;border-radius:50%;background:#fff}
+  .loc-info{padding:48px 44px}
+  .loc-info dl>div{padding:16px 0;border-bottom:1px solid var(--line)}
+  .loc-info dl>div:last-child{border-bottom:0}
+  .loc-info dt{font-size:.8rem;color:var(--muted);letter-spacing:.05em}
+  .loc-info dd{font-size:1.02rem;margin-top:2px}
+  .map-btns{display:flex;gap:8px;margin-top:22px}
+  .map-btns a{flex:1;text-align:center;padding:12px;font-size:.88rem;border:1px solid var(--line);transition:.2s}
+  .map-btns a:hover{border-color:var(--navy);color:var(--navy)}
+
+  /* ===== 전체 메뉴 + Footer ===== */
+  .sitemap{background:#f4f4f1;padding:70px 0}
+  .sitemap h5{text-align:center;font-weight:500;color:var(--muted);margin-bottom:36px;font-size:.95rem}
+  .sm-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+  .sm-grid b{display:block;color:var(--navy);font-size:.95rem;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #d9d9d2}
+  .sm-grid a{display:block;font-size:.86rem;color:#666;padding:3px 0}
+  .sm-grid a:hover{color:var(--navy)}
+  footer{background:#1d2433;color:rgba(255,255,255,.6);padding:44px 0;font-size:.86rem}
+  footer .row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  footer b{color:#fff;font-size:1rem;margin-right:8px}
+  footer .en{font-family:"Cormorant SC",serif;letter-spacing:.1em}
+  footer .sns{display:flex;gap:10px}
+  footer .sns a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:.7rem;color:#fff}
+  footer .sns a:hover{background:rgba(255,255,255,.1)}
+
+  /* ===== 모바일 메뉴 ===== */
+  .drawer{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.4);opacity:0;visibility:hidden;transition:.3s}
+  .drawer.open{opacity:1;visibility:visible}
+  .drawer-panel{position:absolute;right:0;top:0;bottom:0;width:min(320px,85%);background:#fff;padding:28px;overflow:auto;transform:translateX(100%);transition:.3s}
+  .drawer.open .drawer-panel{transform:none}
+  .drawer-close{background:none;border:0;font-size:1.6rem;float:right;cursor:pointer;color:#555}
+  .drawer-panel details{border-bottom:1px solid var(--line);padding:14px 0}
+  .drawer-panel summary{cursor:pointer;color:var(--navy);font-weight:600;list-style:none}
+  .drawer-panel details a{display:block;padding:6px 0 6px 12px;font-size:.9rem;color:#666}
+  .drawer-panel nav{clear:both;padding-top:20px}
+
+  @media (max-width:960px){
+    .gnb{display:none}
+    .menu-btn{display:block}
+    .hero{min-height:auto}
+    .hero .wrap{grid-template-columns:1fr;text-align:center}
+    .hero .bar{margin-left:auto;margin-right:auto}
+    .hero-text{padding:70px 0 20px}
+    .hero-photo{width:min(320px,80%)}
+    .sermon-grid,.about,.loc{grid-template-columns:1fr}
+    .sermon-grid{gap:40px}
+    .about{gap:40px}
+    .tiles{grid-template-columns:repeat(2,1fr)}
+    .sm-grid{grid-template-columns:repeat(2,1fr)}
+    .sec{padding:90px 0}
+    .board .hide-m{display:none}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 20px}
+    .worship{grid-template-columns:1fr 1fr}
+    .w-item{border-right:0}
+    .w-item:nth-child(odd){border-right:1px solid var(--line)}
+    .w-dept,.w-dept ul{flex-direction:column;gap:8px}
+    .loc-info{padding:32px 24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 헤더 ===== -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text"><small>ANYANG DREAM CHURCH</small><b>안양드림교회</b></span>
+    </a>
+    <ul class="gnb">
+      <li><a href="#about">교회 소개</a>
+        <div class="sub"><a href="#about">담임목사 인사말</a><a href="#about">비전과 표어</a><a href="#location">오시는 길</a></div></li>
+      <li><a href="#worship">예배 안내</a>
+        <div class="sub"><a href="#worship">주일예배</a><a href="#worship">주중 예배</a><a href="#worship">다음 세대 예배</a></div></li>
+      <li><a href="#sermon">말씀과 설교</a>
+        <div class="sub"><a href="#sermon">금주 주일설교</a><a href="https://www.youtube.com/@%EC%95%88%EC%96%91%EB%93%9C%EB%A6%BC%EA%B5%90%ED%9A%8C_DreamChurch/videos" target="_blank" rel="noopener">전체 설교 목록</a><a href="#ministry">추천 설교 시리즈</a></div></li>
+      <li><a href="#ministry">다음 세대</a>
+        <div class="sub"><a href="#ministry">교회학교 꿈트리</a><a href="#ministry">중고등부 온드림</a><a href="#ministry">청년부 더드림</a></div></li>
+      <li><a href="#news">교회 소식</a>
+        <div class="sub"><a href="#news">공지사항</a><a href="#news">주보</a><a href="https://www.instagram.com/dreamchurch_anyang/" target="_blank" rel="noopener">교회 앨범 (인스타그램)</a></div></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn">MENU</button>
+  </div>
+</header>
+
+<!-- 모바일 메뉴 -->
+<div class="drawer" id="drawer">
+  <div class="drawer-panel">
+    <button class="drawer-close" id="drawerClose" aria-label="닫기">×</button>
+    <nav>
+      <details><summary>교회 소개</summary><a href="#about">담임목사 인사말</a><a href="#about">비전과 표어</a><a href="#location">오시는 길</a></details>
+      <details><summary>예배 안내</summary><a href="#worship">주일예배</a><a href="#worship">주중 예배</a><a href="#worship">다음 세대 예배</a></details>
+      <details><summary>말씀과 설교</summary><a href="#sermon">금주 주일설교</a><a href="https://www.youtube.com/@%EC%95%88%EC%96%91%EB%93%9C%EB%A6%BC%EA%B5%90%ED%9A%8C_DreamChurch/videos" target="_blank" rel="noopener">전체 설교 목록</a></details>
+      <details><summary>다음 세대</summary><a href="#ministry">교회학교 꿈트리</a><a href="#ministry">중고등부 온드림</a><a href="#ministry">청년부 더드림</a></details>
+      <details><summary>교회 소식</summary><a href="#news">공지사항</a><a href="#news">주보</a></details>
+    </nav>
+  </div>
+</div>
+
+<main id="top">
+  <!-- ===== 메인 비주얼 ===== -->
+  <section class="hero silk">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1>더 원(one)<br>합니다</h1>
+        <div class="bar"></div>
+        <p class="en">Anyang Dream Church</p>
+        <p class="note">2026 안양드림교회 표어</p>
+      </div>
+      <div class="hero-photo">
+        <!-- 담임목사님 사진(배경 없는 사진이면 가장 좋음): 아래 placeholder를 <img src="pastor.png" alt="담임목사 이은일"> 로 바꿔 주세요 -->
+        <div class="placeholder">
+          <svg viewBox="0 0 200 240" fill="#22407a"><circle cx="100" cy="70" r="46"/><path d="M10 240c0-60 40-100 90-100s90 40 90 100z"/></svg>
+          담임목사님 사진 자리
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 금주 주일예배 설교 ===== -->
+  <section class="sec" id="sermon">
+    <div class="wrap">
+      <div class="sec-title reveal"><span class="en">Sunday Sermon</span><h2>금주 주일예배 설교</h2></div>
+      <div class="sermon-grid" id="sermonGrid">
+        <a href="https://www.youtube.com/watch?v=7eypqnqcfOg" target="_blank" rel="noopener" class="s-card">
+          <div class="yt-thumb">
+            <img src="https://i.ytimg.com/vi/7eypqnqcfOg/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/7eypqnqcfOg/hqdefault.jpg'" alt="문이 열렸는데, 나가지 않았습니다 설교 영상 썸네일" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+          </div>
+          <div class="s-info">
+            <span class="s-label">이번 주 설교</span>
+            <h3>문이 열렸는데, 나가지 않았습니다</h3>
+            <p>이은일 목사 · 2026년 12월 6일</p>
+          </div>
+        </a>
+        <a href="https://www.youtube.com/watch?v=6qiqJ5Z2qxU" target="_blank" rel="noopener" class="s-card">
+          <div class="yt-thumb">
+            <img src="https://i.ytimg.com/vi/6qiqJ5Z2qxU/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/6qiqJ5Z2qxU/hqdefault.jpg'" alt="아직, 늦지 않았습니다 설교 영상 썸네일" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+          </div>
+          <div class="s-info">
+            <span class="s-label">지난주 설교</span>
+            <h3>아직, 늦지 않았습니다</h3>
+            <p>이은일 목사 · 2026년 11월 29일</p>
+          </div>
+        </a>
+      </div>
+      <a href="https://www.youtube.com/@%EC%95%88%EC%96%91%EB%93%9C%EB%A6%BC%EA%B5%90%ED%9A%8C_DreamChurch/videos" target="_blank" rel="noopener" class="more">전체 설교 목록 (유튜브)</a>
+    </div>
+  </section>
+
+  <!-- ===== 예배 안내 ===== -->
+  <section class="sec silk" id="worship">
+    <div class="wrap">
+      <div class="sec-title reveal"><span class="en">Worship</span><h2>예배 안내</h2><p>처음 오신 분도 언제든 환영합니다.</p></div>
+      <div class="worship reveal">
+        <div class="w-item"><h4>주일 1부 예배</h4><div class="t">09:20</div><p>주일 오전</p></div>
+        <div class="w-item"><h4>주일 2부 예배</h4><div class="t">11:00</div><p>주일 오전</p></div>
+        <div class="w-item"><h4>뉴젠찬양예배</h4><div class="t">14:00</div><p>주일 오후</p></div>
+        <div class="w-item"><h4>수요예배</h4><div class="t">20:00</div><p>수요일 저녁</p></div>
+        <div class="w-item"><h4>금요기도회</h4><div class="t">21:00</div><p>금요일 저녁</p></div>
+        <div class="w-item"><h4>화목한 아침예배</h4><div class="t">06:00</div><p>화요일 · 목요일 오전</p></div>
+      </div>
+      <div class="w-dept reveal">
+        <h5>다음 세대 예배</h5>
+        <ul>
+          <li><span>유초등부</span><b>주일 오전 11:00</b></li>
+          <li><span>중고등부 온드림</span><b>주일 오전 11:00</b></li>
+          <li><span>청년부 더드림</span><b>주일 오후 2:00</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 교회 소개 ===== -->
+  <section class="sec" id="about">
+    <div class="wrap about">
+      <div class="about-img reveal">교회 사진 자리</div>
+      <div class="reveal">
+        <div class="sec-title" style="text-align:left;margin-bottom:28px"><span class="en">About</span><h2>담임목사 인사말</h2></div>
+        <h3>안양드림교회를 찾아 주신<br>여러분을 환영합니다</h3>
+        <p><span class="ph">[인사말 첫 문단 — 교회가 어떤 공동체인지, 어떤 마음으로 세워졌는지]</span></p>
+        <p><span class="ph">[둘째 문단 — 처음 오시는 분들을 향한 환영의 말]</span></p>
+        <p class="sign">담임목사<b>이은일</b></p>
+      </div>
+    </div>
+    <div class="wrap staff reveal">
+      <h4>섬기는 사람들</h4>
+      <div class="staff-body">
+      <figure class="staff-photo">
+        <!-- 교역자 단체사진: 아래 div를 <img src="staff.jpg" alt="안양드림교회 교역자 단체사진"> 로 바꿔 주세요 -->
+        <div class="ph-box">교역자 단체사진 자리<br>(가로 사진)</div>
+      </figure>
+      <dl>
+        <div><dt>담임목사</dt><dd>이은일</dd></div>
+        <div><dt>교육전도사 · 학생부</dt><dd>김대현</dd></div>
+        <div><dt>교육전도사 · 초등부</dt><dd>최강건</dd></div>
+        <div><dt>교육전도사 · 영유아부</dt><dd>이지연</dd></div>
+      </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 다음 세대 / 부서 ===== -->
+  <section class="sec ivory" id="ministry">
+    <div class="wrap">
+      <div class="sec-title reveal"><span class="en">Ministry</span><h2>함께 자라는 공동체</h2></div>
+      <div class="tiles reveal">
+        <a href="#" class="tile"><small>Kids</small><h4>교회학교 꿈트리</h4><p>영유아부 · 유초등부<br>주일 오전 11:00</p></a>
+        <a href="#" class="tile"><small>On Dream</small><h4>중고등부 온드림</h4><p>주일 오전 11:00</p></a>
+        <a href="#" class="tile"><small>The Dream</small><h4>청년부 더드림</h4><p>주일 오후 2:00</p></a>
+        <a href="#" class="tile"><small>Up Dream</small><h4>장년부 엎드림</h4><p><span class="ph">[구역 · 소그룹 · 양육 과정 소개]</span></p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 공지사항 ===== -->
+  <section class="sec" id="news">
+    <div class="wrap">
+      <div class="sec-title reveal"><span class="en">Notice</span><h2>공지사항</h2></div>
+      <a href="union-worship.html" class="feature reveal needs-photos">
+        <div class="ph-main"><img src="images/union-09.jpg" alt="안양 교회 연합예배 찬양 시간"></div>
+        <div class="txt">
+          <span class="cat">교회 앨범</span>
+          <h3>안양 교회 연합예배</h3>
+          <span class="d"><span class="ph">2026. 11. 00</span> · 사진 8장</span>
+          <div class="minis"><img src="images/union-10.jpg" alt=""><img src="images/union-11.jpg" alt=""></div>
+          <span class="go">사진 모두 보기 →</span>
+        </div>
+      </a>
+      <table class="board reveal">
+        <thead><tr><th style="width:70px">번호</th><th>제목</th><th class="hide-m" style="width:110px">작성자</th><th style="width:120px">날짜</th><th class="hide-m" style="width:70px">조회</th></tr></thead>
+        <tbody>
+          <tr><td>공지</td><td class="title"><span class="badge">공지</span><span class="ph">[성탄절 예배 안내]</span></td><td class="hide-m">관리자</td><td>2026.12.06</td><td class="hide-m">0</td></tr>
+          <tr class="needs-photos"><td>4</td><td class="title"><a href="union-worship.html">안양 교회 연합예배 사진</a></td><td class="hide-m">관리자</td><td><span class="ph">2026.11.00</span></td><td class="hide-m">0</td></tr>
+          <tr><td>3</td><td class="title"><span class="ph">[12월 첫째 주 주보]</span></td><td class="hide-m">관리자</td><td>2026.12.06</td><td class="hide-m">0</td></tr>
+          <tr><td>2</td><td class="title"><span class="ph">[송구영신예배 안내]</span></td><td class="hide-m">관리자</td><td>2026.11.29</td><td class="hide-m">0</td></tr>
+          <tr><td>1</td><td class="title"><span class="ph">[홈페이지가 새롭게 열렸습니다]</span></td><td class="hide-m">관리자</td><td>2026.11.29</td><td class="hide-m">0</td></tr>
+        </tbody>
+      </table>
+      <div class="pager"><a href="#" class="on">1</a><a href="#">2</a><a href="#">3</a></div>
+    </div>
+  </section>
+
+  <!-- ===== 오시는 길 ===== -->
+  <section class="sec silk" id="location">
+    <div class="wrap">
+      <div class="sec-title reveal"><span class="en">Location</span><h2>오시는 길</h2></div>
+      <div class="loc reveal">
+        <div class="map">
+          <!-- 네이버/카카오 지도 '퍼가기' 코드가 있으면 이 div 안에 붙여 넣으세요 -->
+          <div><div class="pin"><i></i></div><b style="color:#22407a">안양드림교회</b><br>에버그린빌딩 401호</div>
+        </div>
+        <div class="loc-info">
+          <dl>
+            <div><dt>주소</dt><dd>경기도 안양시 만안구 안양로 343<br>에버그린빌딩 401호</dd></div>
+            <div><dt>전화</dt><dd><a href="tel:031-449-0691">031-449-0691</a></dd></div>
+            <div><dt>찾아오시는 길</dt><dd>안양역 · 안양일번가 근처, 중앙사거리와 안양여고사거리 사이 대로변<br><small style="color:var(--muted)">기업은행 · KB국민은행 근처</small></dd></div>
+            <div><dt>주차</dt><dd>교회 건물 주차장 또는 근처 "개나리 주차장"을 이용해주세요.</dd></div>
+          </dl>
+          <div class="map-btns">
+            <a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%96%91%EC%8B%9C%20%EB%A7%8C%EC%95%88%EA%B5%AC%20%EC%95%88%EC%96%91%EB%A1%9C%20343" target="_blank" rel="noopener">네이버 지도</a>
+            <a href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%96%91%EC%8B%9C%20%EB%A7%8C%EC%95%88%EA%B5%AC%20%EC%95%88%EC%96%91%EB%A1%9C%20343" target="_blank" rel="noopener">카카오맵</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 전체 메뉴 ===== -->
+<div class="sitemap">
+  <div class="wrap">
+    <h5>교회 홈페이지 전체메뉴</h5>
+    <div class="sm-grid">
+      <div><b>교회 소개</b><a href="#about">담임목사 인사말</a><a href="#about">비전과 표어</a><a href="#location">오시는 길</a></div>
+      <div><b>예배 안내</b><a href="#worship">주일예배</a><a href="#worship">주중 예배</a><a href="#worship">다음 세대 예배</a></div>
+      <div><b>말씀과 설교</b><a href="#sermon">금주 주일설교</a><a href="https://www.youtube.com/@%EC%95%88%EC%96%91%EB%93%9C%EB%A6%BC%EA%B5%90%ED%9A%8C_DreamChurch/videos" target="_blank" rel="noopener">전체 설교 목록</a></div>
+      <div><b>다음 세대</b><a href="#ministry">교회학교 꿈트리</a><a href="#ministry">중고등부 온드림</a><a href="#ministry">청년부 더드림</a></div>
+      <div><b>교회 소식</b><a href="#news">공지사항</a><a href="#news">주보</a><a href="https://www.instagram.com/dreamchurch_anyang/" target="_blank" rel="noopener">교회 앨범 (인스타그램)</a></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap row">
+    <div>
+      <p><b>안양드림교회</b><span class="en">Anyang Dream Church</span> · 한국독립교회연합</p>
+      <p>경기도 안양시 만안구 안양로 343 에버그린빌딩 401호 · TEL 031-449-0691</p>
+      <p style="margin-top:10px;font-size:.78rem">© 2026 Anyang Dream Church. All rights reserved.</p>
+    </div>
+    <div class="sns">
+      <a href="https://www.youtube.com/@%EC%95%88%EC%96%91%EB%93%9C%EB%A6%BC%EA%B5%90%ED%9A%8C_DreamChurch" target="_blank" rel="noopener" aria-label="유튜브">YT</a>
+      <a href="https://www.instagram.com/dreamchurch_anyang/" target="_blank" rel="noopener" aria-label="인스타그램">IG</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 스크롤 시 헤더 그림자
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10));
+
+  // 모바일 메뉴
+  const drawer = document.getElementById('drawer');
+  document.getElementById('menuBtn').onclick = () => drawer.classList.add('open');
+  document.getElementById('drawerClose').onclick = () => drawer.classList.remove('open');
+  drawer.addEventListener('click', e => { if (e.target === drawer || e.target.tagName === 'A') drawer.classList.remove('open'); });
+
+  // 스크롤하면 부드럽게 나타나기
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // 최신 주일설교 자동 불러오기 (/api/sermons). 실패하면 위에 적힌 설교가 그대로 보입니다.
+  (async () => {
+    try {
+      const r = await fetch('/api/sermons', { cache: 'no-store' });
+      if (!r.ok) return;
+      const { sermons } = await r.json();
+      if (!sermons || !sermons.length) return;
+      const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const labels = ['이번 주 설교', '지난주 설교'];
+      document.getElementById('sermonGrid').innerHTML = sermons.map((v, i) => `
+        <a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" class="s-card">
+          <div class="yt-thumb">
+            <img src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg'" alt="${esc(v.title)} 설교 영상 썸네일" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+          </div>
+          <div class="s-info">
+            <span class="s-label">${labels[i] || ''}</span>
+            <h3>${esc(v.title)}</h3>
+            <p>${esc(v.preacher || '이은일 목사')} · ${esc(v.date)}</p>
+          </div>
+        </a>`).join('');
+    } catch (e) {}
+  })();
+
+  // 사진 파일(images 폴더)이 아직 없으면 연합예배 카드를 숨겨 둡니다. 사진을 올리면 자동으로 나타납니다.
+  (() => {
+    const t = new Image();
+    t.onerror = () => document.querySelectorAll('.needs-photos').forEach(el => el.style.display = 'none');
+    t.src = 'images/union-09.jpg';
+  })();
+</script>
+</body>
+</html>
