@@ -250,6 +250,12 @@
   .board td{padding:18px 10px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted)}
   .board td.title{text-align:left;color:var(--ink)}
   .board tr:hover td.title{color:var(--navy)}
+  .n-toggle{all:unset;cursor:pointer;color:inherit}
+  .n-toggle:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+  .n-row.open td.title{color:var(--navy)}
+  .n-detail td{border-bottom:1px solid var(--line);background:#faf8f2}
+  .board td.n-body{text-align:left;color:var(--ink);padding:22px 20px 26px;line-height:1.9}
+  .n-body p+p{margin-top:4px}
   .badge{display:inline-block;font-size:.72rem;background:var(--navy);color:#fff;padding:1px 8px;border-radius:2px;margin-right:8px;vertical-align:1px}
   .pager{display:flex;justify-content:center;gap:6px;margin-top:36px}
   .pager a{width:34px;height:34px;display:grid;place-items:center;font-size:.88rem;color:var(--muted);border:1px solid transparent}
@@ -700,7 +706,12 @@
       <table class="board reveal">
         <thead><tr><th style="width:70px">번호</th><th>제목</th><th style="width:120px">날짜</th></tr></thead>
         <tbody>
-          <tr><td>공지</td><td class="title"><span class="badge">공지</span><span class="ph">[성탄절 예배 안내]</span></td><td>2026.12.06</td></tr>
+          <tr class="n-row"><td>공지</td><td class="title"><button type="button" class="n-toggle" aria-expanded="false" aria-controls="n-xmas"><span class="badge">공지</span>성탄절 예배 안내</button></td><td>2026.12.19</td></tr>
+          <tr class="n-detail" id="n-xmas" hidden><td></td><td colspan="2" class="n-body">
+            <p><b>12월 25일(금) 오전 11시</b>, 성탄절 예배를 드립니다.</p>
+            <p>성탄절 당일에는 <b>금요기도회(저녁 9시)가 없습니다.</b></p>
+            <p>기쁜 성탄의 아침, 온 가족이 함께 예배의 자리로 나와 주세요.</p>
+          </td></tr>
           <tr class="needs-photos"><td>3</td><td class="title"><a href="union-worship.html">안양시 교회 연합예배</a></td><td>2026.11.22</td></tr>
           <tr><td>2</td><td class="title"><span class="ph">[송구영신예배 안내]</span></td><td>2026.11.29</td></tr>
           <tr><td>1</td><td class="title"><span class="ph">[홈페이지가 새롭게 열렸습니다]</span></td><td>2026.11.29</td></tr>
@@ -828,6 +839,10 @@
   // 사진 파일(images 폴더)이 아직 없으면 연합예배 카드를 숨겨 둡니다. 사진을 올리면 자동으로 나타납니다.
   (() => {
     const t = new Image();
+    document.querySelectorAll('.n-toggle').forEach(b => b.addEventListener('click', () => {
+      const d = document.getElementById(b.getAttribute('aria-controls')), open = d.hidden;
+      d.hidden = !open; b.setAttribute('aria-expanded', open); b.closest('tr').classList.toggle('open', open);
+    }));
     t.onerror = () => document.querySelectorAll('.needs-photos').forEach(el => el.style.display = 'none');
     t.src = 'images/union-09.jpg';
   })();
