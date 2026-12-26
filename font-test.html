@@ -37,11 +37,41 @@
   .f7{font-family:"Grandiflora One",serif}
   .f8{font-family:"Nanum Brush Script",cursive;font-size:clamp(3rem,6.4vw,4.6rem)}
   .f9{font-family:"Do Hyeon",sans-serif}
-  @media (max-width:720px){.grid{grid-template-columns:1fr}.card{padding:32px 24px 22px}}
+  .hero-mock{background:linear-gradient(160deg,#f7f4ec,#efe9dc);border-radius:12px;min-height:300px;padding:44px 40px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;color:#1f2f4f}
+  .hero-mock .cap{font-size:.8rem;color:#8b8a84;margin-top:22px;position:relative}
+  .d1 .t{font-family:"MaruBuri",serif;font-weight:700;font-size:2rem;line-height:1.1}
+  .d1 .t big{display:block;font-size:6.2rem;line-height:1;margin:6px 0 2px;letter-spacing:-.04em}
+  .d2 .bg{position:absolute;right:-10px;bottom:-34px;font-family:"Hahmlet",serif;font-weight:700;font-size:11rem;line-height:1;color:rgba(31,47,79,.07);letter-spacing:-.04em}
+  .d2 .t{position:relative;font-family:"MaruBuri",serif;font-weight:700;font-size:3.2rem;line-height:1.2}
+  .d3 .t{font-family:"MaruBuri",serif;font-weight:700;font-size:3.4rem;line-height:1.2}
+  .d3 .o{display:inline-grid;place-items:center;width:1.35em;height:1.35em;border:2px solid #2f4a3a;border-radius:50%;margin:0 .06em;vertical-align:-.12em}
+  .d4{align-items:flex-start}
+  .d4 .t{font-family:"MaruBuri",serif;font-weight:700;font-size:3.2rem;line-height:1.2}
+  .d4 .t u{text-decoration:none;background:linear-gradient(transparent 62%,rgba(107,139,115,.35) 62%)}
+  .d4 .en{font-size:.78rem;letter-spacing:.32em;color:#6b8b73;font-weight:600;margin-bottom:14px}
+  .d5{flex-direction:row;align-items:center;gap:34px}
+  .d5 .t{writing-mode:vertical-rl;font-family:"MaruBuri",serif;font-weight:700;font-size:2.8rem;line-height:1.35;letter-spacing:.08em}
+  .d5 .side{border-left:1px solid #cfc6b2;padding-left:22px;font-size:.85rem;color:#6d6c66;line-height:1.8}
+  .d5 .side b{display:block;font-size:.75rem;letter-spacing:.3em;color:#1f2f4f;margin-bottom:6px}
+  .d6{background:#1f2f4f;color:#fdfcf8}
+  .d6 .t{font-family:"MaruBuri",serif;font-weight:700;font-size:3.2rem;line-height:1.2}
+  .d6 .t em{font-style:normal;color:#e6c98a}
+  .d6 .cap{color:rgba(255,255,255,.55)}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}.card{padding:32px 24px 22px}.hero-mock{padding:36px 26px}.d1 .t big{font-size:5rem}.d2 .bg{font-size:8rem}}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <h2>③ 표어 디자인 다른 시안</h2>
+  <p class="sub">폰트·괄호 말고, 첫 화면에서 표어를 보여 주는 방식 자체를 바꿔 본 시안이에요. (글씨는 지금 폰트 기준)</p>
+  <div class="grid">
+    <div class="card" style="padding:0;overflow:hidden"><div class="hero-mock d1"><p class="t">더<big>원</big>합니다</p><p class="cap">2026년 안양드림교회 표어</p></div><div style="padding:18px 28px 22px"><b style="font-size:.95rem">1. 큰 글자 강조</b><p class="desc">‘원’ 한 글자를 크게 키워 시선을 모아요. 가장 포스터 같은 인상.</p></div></div>
+    <div class="card" style="padding:0;overflow:hidden"><div class="hero-mock d2"><span class="bg">ONE</span><p class="t">더 원<br>합니다</p><p class="cap">2026년 안양드림교회 표어</p></div><div style="padding:18px 28px 22px"><b style="font-size:.95rem">2. 영문 배경 글자</b><p class="desc">뒤에 연하게 ONE을 깔아 뜻을 살리고, 앞 글자는 깔끔하게.</p></div></div>
+    <div class="card" style="padding:0;overflow:hidden"><div class="hero-mock d3"><p class="t">더 <span class="o">원</span> 합니다</p><p class="cap">ONE · 2026년 안양드림교회 표어</p></div><div style="padding:18px 28px 22px"><b style="font-size:.95rem">3. 동그라미 원</b><p class="desc">‘원’을 원(○) 안에 넣어 하나 됨을 그림으로. 말장난이 귀엽게 살아요.</p></div></div>
+    <div class="card" style="padding:0;overflow:hidden"><div class="hero-mock d4"><p class="en">WE ARE ONE</p><p class="t">더 <u>원</u> 합니다</p><p class="cap">2026년 안양드림교회 표어</p></div><div style="padding:18px 28px 22px"><b style="font-size:.95rem">4. 형광펜 밑줄 + 영문</b><p class="desc">작은 영문 머리말과 초록 형광펜 밑줄. 따뜻하고 손맛 있는 느낌.</p></div></div>
+    <div class="card" style="padding:0;overflow:hidden"><div class="hero-mock d5"><p class="t">더 원 합니다</p><div class="side"><b>2026</b>안양드림교회 표어<br>하나 되어, 더 원합니다</div></div><div style="padding:18px 28px 22px"><b style="font-size:.95rem">5. 세로쓰기</b><p class="desc">한글 세로쓰기로 고요하고 품격 있게. 옆에 짧은 설명.</p></div></div>
+    <div class="card" style="padding:0;overflow:hidden"><div class="hero-mock d6"><p class="t">더 <em>원</em><br>합니다</p><p class="cap">2026년 안양드림교회 표어</p></div><div style="padding:18px 28px 22px"><b style="font-size:.95rem">6. 남색 배경 + 금색 포인트</b><p class="desc">어두운 남색 바탕에 ‘원’만 금색. 성탄·연말 느낌으로 묵직하게.</p></div></div>
+  </div>
   <h2>① 괄호 대신 이렇게</h2>
   <p class="sub">지금 폰트(마루 부리)로 괄호 처리만 바꿔 봤어요.</p>
   <div class="grid">
