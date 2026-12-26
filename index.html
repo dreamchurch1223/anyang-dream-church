@@ -437,6 +437,10 @@
   .cm-box{background:#fdfcf8;width:min(880px,100%);max-height:88vh;overflow:auto;border-radius:8px;position:relative}
   .cm-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.9);font-size:1.4rem;cursor:pointer;color:#333;z-index:2}
   .cm-main{aspect-ratio:16/9;background:#ebe6db;display:grid;place-items:center;color:#a59d8b;font-size:.9rem}
+  /* 사진이 아직 없는 칸은 숨김 (사진을 넣으면 자동으로 보임) */
+  .c-photo:empty,.cm-thumbs:empty{display:none}
+  .c-card:has(.c-photo:empty) .c-body{border-top:3px solid #c9bfa8}
+  .smallgroup:has(.c-photo:empty){grid-template-columns:1fr}
   .cm-main img{width:100%;height:100%;object-fit:cover}
   .cm-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px}
   .cm-thumbs button{aspect-ratio:4/3;border:0;background:#ebe6db;cursor:pointer;padding:0;overflow:hidden;color:#b3aa96;font-size:.72rem}
@@ -895,8 +899,8 @@
       $('cmInfo').style.display = d.info.length ? '' : 'none';
       $('cmAct').innerHTML = d.acts.length ? '<h4>이런 활동을 해요</h4><ul>' + d.acts.map(a => `<li>${esc(a)}</li>`).join('') + '</ul>' : '';
       show(d.photos[0]);
-      const slots = d.photos.length ? d.photos : ['','','',''];
-      $('cmThumbs').innerHTML = slots.slice(0,8).map(p => `<button type="button" data-p="${esc(p)}">${p ? `<img src="images/community/${esc(p)}" alt="">` : '사진'}</button>`).join('');
+      $('cmThumbs').innerHTML = d.photos.length > 1 ? d.photos.slice(0,8).map(p => `<button type="button" data-p="${esc(p)}"><img src="images/community/${esc(p)}" alt=""></button>`).join('') : '';
+      $('cmMain').style.display = d.photos.length ? '' : 'none';
       if (d.link) $('cmLink').href = d.link;
       cm.classList.add('on'); cm.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
       $('cmClose').focus();
