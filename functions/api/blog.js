@@ -38,7 +38,7 @@ export function pickPosts(xml) {
     const d = new Date(tag(it, "pubDate"));
     const k = new Date(d.getTime() + 9 * 3600 * 1000);
     const date = isNaN(d) ? "" : `${k.getUTCFullYear()}.${String(k.getUTCMonth() + 1).padStart(2, "0")}.${String(k.getUTCDate()).padStart(2, "0")}`;
-    posts.push({ title, link, img: img.startsWith("http") ? img.replace(/^http:/, "https:") : "", text, date, category: tag(it, "category") });
+    posts.push({ title, link, img: img.startsWith("http") ? img.replace(/^http:/, "https:").replace(/([?&]type=)s\d+/, "$1w773") : "", text, date, category: tag(it, "category") });
     if (posts.length >= COUNT) break;
   }
   return posts;
