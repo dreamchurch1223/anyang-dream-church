@@ -483,6 +483,15 @@
   .step.active{transform:translateY(-4px);box-shadow:0 16px 36px rgba(47,74,58,.22)}
   @media (prefers-reduced-motion:reduce){.step,.step *{transition:none!important}.step.active{transform:none}}
 </style>
+<script>
+  // 폰트 비교용: ?font=... 로 들어오면 표어에만 그 폰트를 잠시 입혀 봄 (미리보기 전용)
+  (() => {
+    const F = {songmyung:['Song+Myung','"Song Myung"',400], gowunbatang:['Gowun+Batang:wght@700','"Gowun Batang"',700], nanummyeongjo:['Nanum+Myeongjo:wght@800','"Nanum Myeongjo"',800], gowundodum:['Gowun+Dodum','"Gowun Dodum"',400]};
+    const f = F[new URLSearchParams(location.search).get('font')]; if (!f) return;
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${f[0]}&display=swap`; document.head.appendChild(l);
+    const st = document.createElement('style'); st.textContent = `.hero h1{font-family:${f[1]},serif!important;font-weight:${f[2]}!important}`; document.head.appendChild(st);
+  })();
+</script>
 </head>
 <body>
 
