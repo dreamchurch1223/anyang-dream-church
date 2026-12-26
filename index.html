@@ -252,6 +252,22 @@
   .board td{padding:18px 10px;border-bottom:1px solid var(--line);text-align:center;color:var(--muted)}
   .board td.title{text-align:left;color:var(--ink)}
   .board tr:hover td.title{color:var(--navy)}
+  .blog-news{margin-top:64px}
+  .bn-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}
+  .bn-head h3{font-family:"MaruBuri",serif;font-size:1.25rem;color:#1f2f4f}
+  .bn-head a{font-size:.86rem;color:var(--muted)}
+  .bn-head a:hover{color:#1f2f4f}
+  .bn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .bn-card{display:block;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(60,50,30,.05);transition:transform .2s,box-shadow .2s}
+  .bn-card:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--line),0 14px 30px rgba(60,50,30,.09)}
+  .bn-img{aspect-ratio:4/3;background:#ebe6db;overflow:hidden}
+  .bn-img img{width:100%;height:100%;object-fit:cover}
+  .bn-img:empty{display:none}
+  .bn-body{padding:14px 16px 18px}
+  .bn-body b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:.95rem;line-height:1.5;color:var(--ink)}
+  .bn-body small{display:block;margin-top:8px;color:var(--muted);font-size:.78rem}
+  @media (max-width:960px){.bn-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.bn-grid{gap:12px}.bn-body{padding:12px 12px 14px}.bn-body b{font-size:.88rem}}
   .n-toggle{all:unset;cursor:pointer;color:inherit}
   .n-toggle:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
   .n-row.open td.title{color:var(--navy)}
@@ -743,6 +759,10 @@
           <tr class="needs-photos"><td>1</td><td class="title"><a href="union-worship.html">안양시 교회 연합예배</a></td><td>2026.11.22</td></tr>
         </tbody>
       </table>
+      <div class="blog-news" id="blogNews" hidden>
+        <div class="bn-head"><h3>블로그 소식</h3><a href="https://blog.naver.com/dreamchurch_anyang" target="_blank" rel="noopener">블로그에서 더 보기 →</a></div>
+        <div class="bn-grid" id="blogGrid"></div>
+      </div>
     </div>
   </section>
 
@@ -866,6 +886,15 @@
   // 사진 파일(images 폴더)이 아직 없으면 연합예배 카드를 숨겨 둡니다. 사진을 올리면 자동으로 나타납니다.
   (() => {
     const t = new Image();
+    (async () => {
+      try {
+        const r = await fetch('/api/blog'); if (!r.ok) return;
+        const { posts } = await r.json(); if (!posts || !posts.length) return;
+        const e = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+        document.getElementById('blogGrid').innerHTML = posts.map(p => `<a class="bn-card" href="${e(p.link)}" target="_blank" rel="noopener"><div class="bn-img">${p.img ? `<img src="${e(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML=''">` : ''}</div><div class="bn-body"><b>${e(p.title)}</b><small>${e(p.date)}</small></div></a>`).join('');
+        document.getElementById('blogNews').hidden = false;
+      } catch (_) {}
+    })();
     document.querySelectorAll('.n-toggle').forEach(b => b.addEventListener('click', () => {
       const d = document.getElementById(b.getAttribute('aria-controls')), open = d.hidden;
       d.hidden = !open; b.setAttribute('aria-expanded', open); b.closest('tr').classList.toggle('open', open);
