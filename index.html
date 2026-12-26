@@ -395,8 +395,9 @@
   .hero h1:has(rt){padding-top:.45em}
   .hero h1 rt{font-family:Pretendard,sans-serif;font-size:.38em;font-weight:600;letter-spacing:.12em;color:#6b8b73;padding-bottom:.25em}
   @keyframes hl{from{background-size:0% 100%}to{background-size:100% 100%}}
-  .hero h1 u{animation:hl .9s cubic-bezier(.65,0,.35,1) .6s both}
-  @media (prefers-reduced-motion:reduce){.hero h1 u{animation:none}}
+  .hero h1 u,.hero h1 rt{animation:hl .9s cubic-bezier(.65,0,.35,1) .6s both}
+  .hero h1 rt{background:linear-gradient(transparent 52%,rgba(107,139,115,.32) 52%,rgba(107,139,115,.32) 86%,transparent 86%) no-repeat left/100% 100%;padding:0 .1em}
+  @media (prefers-reduced-motion:reduce){.hero h1 u,.hero h1 rt{animation:none}}
   .hero h1{font-weight:700;color:#1f2f4f;font-size:clamp(2.6rem,5.4vw,4.4rem);line-height:1.18;letter-spacing:-.04em}
   .hero .bar{width:40px;background:#1f2f4f;margin:30px 0 18px}
   @media (max-width:960px){.hero .bar{margin:26px auto 16px}}
