@@ -334,10 +334,14 @@
   .sns .yt svg rect{fill:#fff}
   .sns .ig{background:radial-gradient(circle at 30% 110%,#fdd36b 0%,#f77e38 30%,#e1306c 60%,#8a3ab9 100%);color:#fff}
   .sns .nb{background:#03a94d;color:#fff}
-  .head-sns{gap:8px;margin-left:22px}
-  .head-sns a{width:32px;height:32px}
-  .head-sns svg{width:17px;height:17px}
-  @media (max-width:960px){.head-sns{margin-left:auto;margin-right:14px;gap:6px}.head-sns a{width:30px;height:30px}.head-sns svg{width:16px;height:16px}}
+  .head-sns{gap:4px;margin-left:22px}
+  .head-sns a,.head-sns .yt,.head-sns .ig,.head-sns .nb{width:34px;height:34px;background:none;color:#1f2f4f;opacity:.82}
+  .head-sns a:hover{opacity:1;filter:none;transform:translateY(-1px)}
+  .head-sns svg{width:21px;height:21px}
+  .head-sns .yt svg rect{fill:#1f2f4f}
+  .head-sns .yt svg path{fill:#fff}
+  .head-sns .nb svg path:last-child{fill:#fff}
+  @media (max-width:960px){.head-sns{margin-left:auto;margin-right:14px;gap:6px}.head-sns a{width:30px;height:30px}.head-sns svg{width:19px;height:19px}}
 
   /* ===== 모바일 메뉴 ===== */
   .drawer{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.4);opacity:0;visibility:hidden;transition:.3s}
