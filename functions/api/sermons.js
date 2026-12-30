@@ -2,7 +2,7 @@
 // 주소: /api/sermons   (Cloudflare Pages Functions)
 //
 // 규칙: 주일 당일에 올라온 설교는 그날 오후 6시(한국 시간)부터 홈페이지에 나타납니다.
-// 유튜브가 잠시 응답하지 않으면, 마지막으로 성공한 목록(최대 7일)을 대신 보여 줍니다.
+// 유튜브가 잠시 응답하지 않으면, GitHub가 받아 둔 목록이나 마지막으로 성공한 목록을 대신 보여 줍니다.
 
 const CHANNEL_ID = "UC4wg4SBDaDVoDocCQcafSFA";
 const FEEDS = [
@@ -78,6 +78,11 @@ function json(body, status = 200, maxAge = 300) {
   });
 }
 
+function latest(xml) {
+  const ps = [...xml.matchAll(/<published>(.*?)<\/published>/g)].map(m => m[1]).sort();
+  return ps.length ? ps[ps.length - 1] : "";
+}
+
 export async function onRequest(context) {
   const cache = caches.default;
   const backupKey = new Request(new URL("/api/sermons-backup", context.request.url).toString());
@@ -89,11 +94,18 @@ export async function onRequest(context) {
     context.waitUntil(cache.put(backupKey, json({ xml }, 200, 7 * 24 * 3600)));
     return res;
   } catch (err) {
-    const saved = await cache.match(backupKey);
-    if (saved) {
-      const { xml } = await saved.json();
-      return json({ sermons: pickSermons(xml), stale: true }, 200, 60);
-    }
+    // 유튜브가 막히면: ① GitHub가 받아 둔 목록(data/youtube-feed.xml) ② 이 서버에 보관해 둔 목록 중 더 최신 것을 사용
+    const candidates = [];
+    try {
+      const f = await context.env.ASSETS.fetch(new URL("/data/youtube-feed.xml", context.request.url));
+      if (f.ok) candidates.push(await f.text());
+    } catch (_) {}
+    try {
+      const saved = await cache.match(backupKey);
+      if (saved) candidates.push((await saved.json()).xml);
+    } catch (_) {}
+    const xml = candidates.filter(x => x && x.includes("<entry>")).sort((a, b) => latest(b).localeCompare(latest(a)))[0];
+    if (xml) return json({ sermons: pickSermons(xml), stale: true }, 200, 60);
     return json({ sermons: [], error: String(err) }, 502, 0);
   }
 }
