@@ -10,6 +10,10 @@ const FEEDS = [
   `https://www.youtube.com/feeds/videos.xml?playlist_id=UU${CHANNEL_ID.slice(2)}`,
 ];
 const SHOW_HOUR_KST = 18;
+// 유튜브 제목과 다르게 보여 줄 설교 제목 (영상 ID: 홈페이지에 보일 제목)
+const TITLE_OVERRIDES = {
+  "oQxEC8NAy_k": "저물때, 우리는 떠났습니다",
+};
 const HEADERS = {
   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
   "Accept": "application/atom+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -44,7 +48,7 @@ export function pickSermons(xml, now = new Date()) {
     const parts = rawTitle.split("|").map(s => s.trim());
     const preacher = parts.find(p => p.endsWith("목사")) || "";
     const date = `${pubK.getUTCFullYear()}년 ${pubK.getUTCMonth() + 1}월 ${pubK.getUTCDate()}일`;
-    items.push({ id, title: parts[0], preacher, date, published });
+    items.push({ id, title: TITLE_OVERRIDES[id] || parts[0], preacher, date, published });
   }
   items.sort((a, b) => b.published.localeCompare(a.published));
   return items.slice(0, 2);
