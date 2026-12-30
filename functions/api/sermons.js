@@ -12,7 +12,7 @@ const FEEDS = [
 const SHOW_HOUR_KST = 18;
 // 유튜브 제목과 다르게 보여 줄 설교 제목 (영상 ID: 홈페이지에 보일 제목)
 const TITLE_OVERRIDES = {
-  "oQxEC8NAy_k": "저물때, 우리는 떠났습니다",
+  "oQxEC8NAy_k": "저물 때, 우리는 떠났습니다",
 };
 const HEADERS = {
   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
